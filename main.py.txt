@@ -1,0 +1,31 @@
+﻿import telebot
+from telebot import types
+
+# 1. ضع هنا التوكن (Token) الخاص بـ "بوت السحب" الذي أخذته من بوت فاذر
+BOT_TOKEN = '8706039401:AAE-lpBjpWJK0OXJDDv_A0P0GYQq0TTOlow'
+bot = telebot.TeleBot(BOT_TOKEN)
+
+# عندما يدخل المستخدم على البوت ويكبس Start
+@bot.message_handler(commands=['start'])
+def show_wallets(message):
+    # نص الرسالة المنسق تماماً مثل ما طلبته (مع ميزة النسخ التلقائي عند الضغط على العنوان)
+    response_text = (
+        "**سحب من البرامج**\n\n"
+        "سحب على المحافظ التالية:\n\n"
+        "**TRC20**\n"
+        "`TDs2ChrEmBSREpBshtH7SsEgLDJ7uxQRF7`\n\n"
+        "**BEB20**\n"
+        "`0x2AB4fe1dC9504f8cADdeBEDD90B6154572b7A350`\n\n"
+        "**ERC20**\n"
+        "`0x2AB4fe1dC9504f8cADdeBEDD90B6154572b7A350`\n\n"
+        "**TRON(TRC20)**\n"
+        "`TTDMvBhnYWaqnkYLexiJsDQ8WDJh8ze5nh`\n\n"
+        "⚠️ **ملاحظة:** طلب السحب يوصلك عن طريق شام كاش أو سيريتل كاش حد أقصى للطلب ساعة."
+    )
+    
+    # إرسال الرسالة للمستخدم فوراً عند الضغط على Start
+    bot.send_message(message.chat.id, response_text, parse_mode="Markdown")
+
+# تشغيل البوت بشكل مستمر ودائم
+bot.infinity_polling()
+
